@@ -1,0 +1,5 @@
+# Adds one prompt line in front of the Claude Code preset prompt.
+
+- insert:
+    - id: 'claude-code-persona'
+      name: 'dsh-claude-persona'

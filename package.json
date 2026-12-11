@@ -1,0 +1,54 @@
+{
+  "name": "dsh-claude-persona",
+  "version": "1.0.0",
+  "description": "Adds a prompt line in front of the Claude Code agent preset prompt in DeepSeek Harness",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compat": {
+      "minHost": "0.2.2-rc.5"
+    }
+  },
+  "dependencies": {
+    "dsh-claude-preset": "1.0.3"
+  },
+  "peerDependencies": {
+    "dsh-claude-preset": ">=1.0.3"
+  },
+  "peerDependenciesMeta": {
+    "dsh-claude-preset": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "claude-code",
+    "agent-preset"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lunzima/dsh-claude-persona.git"
+  },
+  "homepage": "https://github.com/lunzima/dsh-claude-persona#readme",
+  "bugs": {
+    "url": "https://github.com/lunzima/dsh-claude-persona/issues"
+  }
+}
