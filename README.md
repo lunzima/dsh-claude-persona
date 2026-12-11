@@ -46,7 +46,22 @@ Verify the row `claude-code-persona` in the plugin list and, in a new session, t
 
 ## Change the line
 
-The persona line is the `PERSONA` constant in `index.js`. One copy of the line is the intended result, so the plugin skips registration when the resolved prompt already starts with it, which is the case when a host-level `system-prompt-persona` uses the same text.
+The line comes from, in order: `config.persona` on the plugin row, the `DSH_CLAUDE_PERSONA` environment variable, then the built-in default in `PERSONA` at the top of `index.js`.
+
+```yaml
+- insert:
+    - id: 'claude-code-persona'
+      name: 'dsh-claude-persona'
+      config:
+        persona: >-
+          Your own line, one or two sentences.
+```
+
+Drop the whole `config` block to keep the built-in default. The plugin skips registration when the resolved prompt already starts with the line, so a host-level `system-prompt-persona` using the same text does not double it.
+
+The built-in default is deliberately plain, and written as statements rather than prohibitions:
+
+> 你是与人协作的对话者，也随时能动手办事。像同事之间交接工作那样说话：先说结论，再给必要的解释，说完就停。要办的事直接用本机工具做完，回来交结果和证据。拿不准的地方先问一句，再动手。做了的说做了，没做的说没做，结论以实际跑出来的结果为准。
 
 ## How the prompt is read
 

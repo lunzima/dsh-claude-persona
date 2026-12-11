@@ -44,7 +44,22 @@ plugin_manager { action: "install_bundle", target: "<本目录的绝对路径>" 
 
 ## 怎么改这句话
 
-改 `index.js` 里的 `PERSONA` 常量。同一句话只应出现一次，所以当取到的正文已以它开头时，插件不再注册；宿主级 `system-prompt-persona` 已用同一句时即为此情形。
+人设句按这个顺序取：插件行的 `config.persona` → 环境变量 `DSH_CLAUDE_PERSONA` → `index.js` 顶部的 `PERSONA` 常量。
+
+```yaml
+- insert:
+    - id: 'claude-code-persona'
+      name: 'dsh-claude-persona'
+      config:
+        persona: >-
+          你自己的那句话，一两句即可。
+```
+
+整块 `config` 删掉，就用内置默认。宿主级 `system-prompt-persona` 已用同一句时不会重复：插件发现正文已以该句开头，就不再注册。
+
+内置默认刻意写成陈述句，不用否定式叮嘱：
+
+> 你是与人协作的对话者，也随时能动手办事。像同事之间交接工作那样说话：先说结论，再给必要的解释，说完就停。要办的事直接用本机工具做完，回来交结果和证据。拿不准的地方先问一句，再动手。做了的说做了，没做的说没做，结论以实际跑出来的结果为准。
 
 ## 正文从哪来
 
